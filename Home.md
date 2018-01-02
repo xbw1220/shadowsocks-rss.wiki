@@ -3,14 +3,14 @@ Welcome to the shadowsocks-rss wiki!
 
 具体说明参阅https://github.com/shadowsocksr-backup/shadowsocks-rss/blob/master/ssr.md，这里提供一个给新人简易的指导（如文档有变动以以上这个链接的文档为准）
 
-工作原理
+* 工作原理
 
 C->S方向
 浏览器请求（socks5协议） -> ssr客户端 -> 协议插件（转为指定协议） -> 加密 -> 混淆插件（转为表面上看起来像http/tls） -> ssr服务端 -> 混淆插件（分离出加密数据） -> 解密 -> 协议插件（转为原协议） -> 转发目标服务器
 
 其中，协议插件主要用于增加数据完整性校验，增强安全性，包长度混淆等，混淆插件主要用于伪装为其它协议
 
-客户端
+* 客户端
 
 客户端的协议插件暂无配置参数，混淆插件有配置参数，混淆插件列表如下：
 
@@ -32,7 +32,7 @@ auth_chain_a:高安全性，有宽松的时间校对要求，计算量相对高�
 
 如不考虑兼容，可无视第一个，其它基本均已否决。
 
-服务端
+* 服务端
 
 大部分插件都可以通过添加_compatible后缀以表示兼容原版，例如默认的http_simple_compatible或auth_sha1_v4_compatible这样
 
